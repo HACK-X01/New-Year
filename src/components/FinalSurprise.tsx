@@ -10,6 +10,7 @@ interface FinalSurpriseProps {
 
 export function FinalSurprise({ replies }: FinalSurpriseProps) {
   const [showSecret, setShowSecret] = useState(false);
+  const [showLovePopup, setShowLovePopup] = useState(false);
   const [messageForHimanshu, setMessageForHimanshu] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -39,6 +40,7 @@ export function FinalSurprise({ replies }: FinalSurpriseProps) {
     }
 
     setSubmitted(true);
+    setShowLovePopup(true);
   };
 
   return (
@@ -332,6 +334,94 @@ export function FinalSurprise({ replies }: FinalSurpriseProps) {
           )}
         </form>
       </motion.div>
+
+      {/* Love Popup after Submit */}
+      <AnimatePresence>
+        {showLovePopup && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowLovePopup(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Submitted message"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 90,
+              background: 'rgba(9, 7, 13, 0.9)',
+              backdropFilter: 'blur(12px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.25rem',
+            }}
+          >
+            <motion.div
+              initial={{ scale: 0.88, opacity: 0, y: 18 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.88, opacity: 0, y: 18 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-card"
+              style={{
+                position: 'relative',
+                maxWidth: '440px',
+                width: '100%',
+                borderRadius: '22px',
+                padding: '2.75rem 1.75rem',
+                textAlign: 'center',
+                borderColor: 'rgba(232, 201, 138, 0.48)',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowLovePopup(false)}
+                aria-label="Close popup"
+                style={{
+                  position: 'absolute',
+                  top: '1rem',
+                  right: '1rem',
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(232, 201, 138, 0.3)',
+                  background: 'transparent',
+                  color: 'var(--ivory)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <X size={16} />
+              </button>
+              <Heart
+                size={30}
+                color="#E8C98A"
+                fill="#781F3A"
+                style={{ margin: '0 auto 1.1rem' }}
+              />
+              <p
+                className="font-serif glow-gold"
+                style={{
+                  fontSize: 'clamp(1.75rem, 5vw, 2.25rem)',
+                  fontStyle: 'italic',
+                  color: 'var(--gold)',
+                  lineHeight: 1.3,
+                  marginBottom: '0.85rem',
+                }}
+              >
+                i&apos;m being in love with you baby. ❤️
+              </p>
+              <p style={{ fontSize: '0.86rem', color: 'var(--ivory-subtle)' }}>
+                Your answers have been saved.
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Secret Surprise Modal */}
       <AnimatePresence>
