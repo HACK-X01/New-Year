@@ -9,8 +9,26 @@ export interface SavedSubmission {
 }
 
 export const SUBMISSIONS_KEY = 'samsher_submissions_v1';
+export const SITE_UNLOCK_KEY = 'samsher_force_unlock_v1';
 
 export function AdminPortal() {
+  const [forceUnlock, setForceUnlock] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(SITE_UNLOCK_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleForceUnlock = () => {
+    const next = !forceUnlock;
+    setForceUnlock(next);
+    try {
+      window.localStorage.setItem(SITE_UNLOCK_KEY, String(next));
+    } catch {
+      // Ignore storage error
+    }
+  };
   const [submissions, setSubmissions] = useState<SavedSubmission[]>(() => {
     try {
       const raw = window.localStorage.getItem(SUBMISSIONS_KEY);
@@ -92,6 +110,65 @@ export function AdminPortal() {
                 Clear
               </button>
             )}
+          </div>
+        </div>
+
+        {/* Site ON/OFF Test Override */}
+        <div
+          className="glass-card"
+          style={{
+            borderRadius: '16px',
+            padding: '1.5rem',
+            marginBottom: '2rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            borderColor: forceUnlock
+              ? 'rgba(232, 201, 138, 0.5)'
+              : 'rgba(232, 201, 138, 0.18)',
+          }}
+        >
+          <div>
+            <div style={{ fontSize: '0.7rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--gold)' }}>
+              Site Test Override (This Browser)
+            </div>
+            <div className="font-serif" style={{ fontSize: '1.35rem', color: 'var(--ivory)', marginTop: '0.2rem' }}>
+              {forceUnlock ? 'Site is ON — Unlocked for Testing' : 'Site is OFF — Locked until 12:00 AM IST'}
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={toggleForceUnlock}
+              style={{
+                padding: '0.6rem 1.25rem',
+                borderRadius: '999px',
+                border: '1px solid rgba(232, 201, 138, 0.5)',
+                background: forceUnlock
+                  ? 'linear-gradient(135deg, rgba(120, 31, 58, 0.8), rgba(74, 16, 37, 0.8))'
+                  : 'rgba(255, 244, 232, 0.08)',
+                color: 'var(--ivory)',
+                fontSize: '0.82rem',
+                cursor: 'pointer',
+              }}
+            >
+              {forceUnlock ? 'Turn OFF (Lock)' : 'Turn ON (Unlock)'}
+            </button>
+            <a
+              href="/"
+              style={{
+                padding: '0.6rem 1.1rem',
+                borderRadius: '999px',
+                border: '1px solid rgba(232, 201, 138, 0.35)',
+                color: 'var(--gold)',
+                textDecoration: 'none',
+                fontSize: '0.82rem',
+              }}
+            >
+              Open Site
+            </a>
           </div>
         </div>
 

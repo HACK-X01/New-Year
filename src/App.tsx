@@ -12,7 +12,7 @@ import { ReasonsSection } from './components/ReasonsSection';
 import { WishesSection } from './components/WishesSection';
 import { FinalSurprise } from './components/FinalSurprise';
 import { MusicPlayer } from './components/MusicPlayer';
-import { AdminPortal } from './components/AdminPortal';
+import { AdminPortal, SITE_UNLOCK_KEY } from './components/AdminPortal';
 
 function getTimeLeft(targetMs: number) {
   const diff = Math.max(0, targetMs - Date.now());
@@ -43,6 +43,11 @@ export function App() {
 
   const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(targetMs));
   const [stage, setStage] = useState<'countdown' | 'transition' | 'revealed'>(() => {
+    try {
+      if (window.localStorage.getItem(SITE_UNLOCK_KEY) === 'true') return 'revealed';
+    } catch {
+      // Ignore storage error
+    }
     if (devPreview === 'unlocked') return 'revealed';
     if (devPreview === 'midnight') return 'transition';
     return Date.now() >= targetMs ? 'revealed' : 'countdown';
