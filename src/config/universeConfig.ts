@@ -46,8 +46,8 @@ export const universeConfig = {
   music: {
     trackTitle: 'All Too Well',
     artist: 'Taylor Swift',
-    audioSrc: '', // optional local audio file e.g. '/music/our-song.mp3'
-    youtubeVideoId: 'tollGa3S0o8', // Taylor Swift - All Too Well (Official YouTube)
+    audioSrc: '/music/our-song.mp3',
+    youtubeVideoId: '',
     buttonLabel: 'Play our song ❤️',
   },
 
