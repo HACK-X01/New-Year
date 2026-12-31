@@ -160,9 +160,14 @@ export function StoryTimeline({ replies, onReplyChange }: StoryTimelineProps) {
                   <div
                     style={{
                       marginTop: '1.15rem',
-                      borderRadius: '10px',
+                      marginLeft: 'auto',
+                      marginRight: 'auto',
+                      borderRadius: '12px',
                       overflow: 'hidden',
-                      maxHeight: '360px',
+                      maxWidth: '360px',
+                      width: '100%',
+                      aspectRatio: '3 / 4',
+                      border: '1px solid rgba(232, 201, 138, 0.22)',
                     }}
                   >
                     <img
@@ -173,7 +178,7 @@ export function StoryTimeline({ replies, onReplyChange }: StoryTimelineProps) {
                         width: '100%',
                         height: '100%',
                         objectFit: 'cover',
-                        objectPosition: 'center 25%',
+                        objectPosition: 'center 58%',
                         display: 'block',
                       }}
                     />

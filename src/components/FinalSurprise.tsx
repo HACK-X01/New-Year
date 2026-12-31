@@ -39,19 +39,6 @@ export function FinalSurprise({ replies }: FinalSurpriseProps) {
     }
 
     setSubmitted(true);
-
-    const summaryLines = universeConfig.timeline.map(
-      (ch) => `*${ch.chapterLabel} — ${ch.title}:*\n${(replies[ch.id] || '').trim()}`
-    );
-    const fullText = `Hey Himanshu ❤️ Mere New Year answers:\n\n${summaryLines.join(
-      '\n\n'
-    )}\n\n*A Message for Himanshu:*\n${messageForHimanshu.trim()}`;
-
-    window.open(
-      `https://api.whatsapp.com/send?text=${encodeURIComponent(fullText)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
   };
 
   return (
@@ -297,7 +284,7 @@ export function FinalSurprise({ replies }: FinalSurpriseProps) {
 
           <button
             type="submit"
-            disabled={!allValid}
+            disabled={!allValid || submitted}
             style={{
               width: '100%',
               display: 'inline-flex',
@@ -315,12 +302,34 @@ export function FinalSurprise({ replies }: FinalSurpriseProps) {
               color: allValid ? 'var(--ivory)' : 'rgba(255, 244, 232, 0.45)',
               fontSize: '0.9rem',
               letterSpacing: '0.08em',
-              cursor: allValid ? 'pointer' : 'not-allowed',
+              cursor: allValid && !submitted ? 'pointer' : 'not-allowed',
             }}
           >
             {submitted ? <CheckCircle2 size={16} color="#E8C98A" /> : <Send size={15} />}
-            <span>{submitted ? 'Submitted & Ready on WhatsApp ❤️' : 'Submit My Answers ❤️'}</span>
+            <span>{submitted ? 'Submitted ❤️' : 'Submit My Answers ❤️'}</span>
           </button>
+
+          {submitted && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              style={{
+                marginTop: '1.25rem',
+                padding: '1.25rem 1rem',
+                borderRadius: '14px',
+                border: '1px solid rgba(232, 201, 138, 0.4)',
+                background: 'rgba(120, 31, 58, 0.28)',
+                textAlign: 'center',
+              }}
+            >
+              <p
+                className="font-serif glow-gold"
+                style={{ fontSize: '1.5rem', color: 'var(--gold)', fontStyle: 'italic' }}
+              >
+                i&apos;m being in love with you baby. ❤️
+              </p>
+            </motion.div>
+          )}
         </form>
       </motion.div>
 
